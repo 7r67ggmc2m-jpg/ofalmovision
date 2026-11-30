@@ -1,0 +1,539 @@
+/* ==========================================================================
+   OftalmoVisión — Sistema Visual "Forest-Green Clinic with Pastel Rooms"
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --color-canopy-green: #0a3922;
+  --color-coral-pulse: #ff643b;
+  --color-indigo-bloom: #460095;
+  --color-leaf-bright: #1dbf73;
+  --color-deep-teal: #003642;
+  --color-orchid-tint: #f3b3fe;
+  --color-sky-signal: #00b4dc;
+  --color-aubergine: #47264c;
+  --color-ink-black: #000000;
+  --color-paper-white: #ffffff;
+  --color-ash: #a6a6a6;
+  --color-slate: #7a7a7a;
+  --color-graphite: #3d3d3d;
+  --color-charcoal: #333333;
+  --color-frost-gray: #e0e0e0;
+  --color-cloud-gray: #f2f2f2;
+  --color-lavender-mist: #eee2ff;
+  --color-mint-wash: #d2f2e3;
+  --color-sky-wash: #ccf0f8;
+  --color-sage-wash: #e4f7ee;
+  --color-lilac-wash: #fdf0ff;
+  --color-peach-wash: #ffede8;
+  --color-cream: #faf7e8;
+  --color-sand: #f4ece9;
+
+  /* Typography */
+  --font-dm-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii */
+  --radius-tags: 9999px;
+  --radius-cards: 24px;
+  --radius-cards-sm: 16px;
+  --radius-icons: 8px;
+  --radius-buttons: 40px;
+
+  /* Semantic Aliases */
+  --bg-canvas: var(--color-lavender-mist);
+  --bg-surface: var(--color-paper-white);
+  --border: var(--color-frost-gray);
+  --border-strong: var(--color-ink-black);
+  --status-good: #15803d;
+  --status-warning: #b45309;
+  --status-critical: #dc2626;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-lavender-mist);
+  color: var(--color-ink-black);
+  font-family: var(--font-dm-sans);
+  font-feature-settings: "ss03";
+  font-size: 16px;
+  line-height: 1.38;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-dm-sans);
+  font-feature-settings: "ss03";
+  color: var(--color-canopy-green);
+  margin: 0;
+}
+
+p {
+  color: var(--color-graphite);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Botones (Pill-shaped 40px radius, planos sin sombras)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-buttons);
+  font-family: var(--font-dm-sans);
+  font-feature-settings: "ss03";
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-coral-pulse);
+  color: var(--color-paper-white);
+  border-color: var(--color-coral-pulse);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-ink-black);
+  border: 1px solid var(--color-ink-black);
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--color-paper-white);
+  border: 1px solid var(--color-paper-white);
+}
+
+.btn-nav-outline {
+  background-color: var(--color-paper-white);
+  color: var(--color-ink-black);
+  border: 1px solid var(--color-ink-black);
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Tarjetas Planas y Salas Pastel
+   ========================================================================== */
+.card {
+  background-color: var(--color-paper-white);
+  border-radius: var(--radius-cards);
+  padding: 28px;
+  border: 1px solid var(--color-frost-gray);
+}
+
+.card-sm {
+  background-color: var(--color-paper-white);
+  border-radius: var(--radius-cards-sm);
+  padding: 24px;
+  border: 1px solid var(--color-frost-gray);
+}
+
+.pastel-mint  { background-color: var(--color-mint-wash);  border: none; }
+.pastel-sage  { background-color: var(--color-sage-wash);  border: none; }
+.pastel-sky   { background-color: var(--color-sky-wash);   border: none; }
+.pastel-cream { background-color: var(--color-cream);      border: none; }
+.pastel-lilac { background-color: var(--color-lilac-wash); border: none; }
+.pastel-peach { background-color: var(--color-peach-wash); border: none; }
+
+/* Chips y etiquetas píldora */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-tags);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.chip-neutral  { background-color: var(--color-cloud-gray); color: var(--color-charcoal); }
+.chip-good     { background-color: var(--color-mint-wash);  color: var(--color-canopy-green); }
+.chip-warning  { background-color: var(--color-cream);      color: #854d0e; }
+.chip-critical { background-color: var(--color-peach-wash); color: #991b1b; }
+.chip-purple   { background-color: var(--color-lavender-mist); color: var(--color-indigo-bloom); }
+
+/* Alertas Flash */
+.flash {
+  padding: 14px 20px;
+  border-radius: var(--radius-cards-sm);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.flash-ok {
+  background-color: var(--color-mint-wash);
+  color: var(--color-canopy-green);
+  border: 1px solid var(--color-leaf-bright);
+}
+
+.flash-error {
+  background-color: var(--color-peach-wash);
+  color: #991b1b;
+  border: 1px solid var(--color-coral-pulse);
+}
+
+/* ==========================================================================
+   Formularios
+   ========================================================================== */
+.field {
+  margin-bottom: 16px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-canopy-green);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-ash);
+  background-color: var(--color-paper-white);
+  color: var(--color-ink-black);
+  font-family: var(--font-dm-sans);
+  font-feature-settings: "ss03";
+  font-size: 14px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 1px 0px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-canopy-green);
+}
+
+/* ==========================================================================
+   Tablas Clínicas / Administrativas
+   ========================================================================== */
+.table-wrap {
+  background-color: var(--color-paper-white);
+  border-radius: var(--radius-cards-sm);
+  border: 1px solid var(--color-frost-gray);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+thead th {
+  padding: 14px 16px;
+  background-color: var(--color-sage-wash);
+  color: var(--color-canopy-green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-frost-gray);
+}
+
+tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-frost-gray);
+  color: var(--color-graphite);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-cloud-gray);
+}
+
+.cell-name {
+  font-weight: 600;
+  color: var(--color-ink-black);
+}
+
+.cell-muted {
+  font-size: 12px;
+  color: var(--color-slate);
+}
+
+/* ==========================================================================
+   Layout Interno (Admin y Médico)
+   ========================================================================== */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.nav {
+  width: 260px;
+  flex: none;
+  background-color: var(--color-paper-white);
+  border-right: 1px solid var(--color-frost-gray);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 20px;
+  border-bottom: 1px solid var(--color-frost-gray);
+  margin-bottom: 16px;
+}
+
+.nav-brand-text .display {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-canopy-green);
+}
+
+.nav-brand-text span {
+  display: block;
+  font-size: 12px;
+  color: var(--color-slate);
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-item {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-graphite);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--color-sage-wash);
+  color: var(--color-canopy-green);
+}
+
+.nav-item.active {
+  background-color: var(--color-canopy-green);
+  color: var(--color-paper-white);
+}
+
+.nav-user {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-frost-gray);
+}
+
+.nav-user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-canopy-green);
+}
+
+.nav-user-role {
+  font-size: 12px;
+  color: var(--color-slate);
+}
+
+.shell > main {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--color-lavender-mist);
+}
+
+.topbar {
+  background-color: var(--color-paper-white);
+  border-bottom: 1px solid var(--color-frost-gray);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.019em;
+}
+
+.topbar .sub {
+  font-size: 14px;
+  color: var(--color-slate);
+  margin-top: 2px;
+}
+
+.nav-burger {
+  display: none;
+  background: var(--color-cloud-gray);
+  border: 1px solid var(--color-frost-gray);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.content {
+  padding: 32px;
+  max-width: 1280px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.section-head p {
+  font-size: 14px;
+  color: var(--color-slate);
+  margin: 4px 0 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi .label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-slate);
+}
+
+.kpi .value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-canopy-green);
+  margin-top: 6px;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.doc-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.doc-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: var(--color-canopy-green);
+  color: var(--color-mint-wash);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.doc-name {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--color-canopy-green);
+}
+
+.doc-spec {
+  font-size: 13px;
+  color: var(--color-slate);
+}
+
+@media (max-width: 860px) {
+  .nav {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    transition: left 0.2s ease;
+  }
+  .nav.open {
+    left: 0;
+  }
+  .nav-burger {
+    display: inline-flex;
+  }
+  .field-row, .doc-grid {
+    grid-template-columns: 1fr;
+  }
+  .content {
+    padding: 20px;
+  }
+}
